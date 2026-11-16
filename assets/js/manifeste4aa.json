@@ -1,0 +1,13 @@
+{
+  "name": "The Sottile",
+  "short_name": "The Sottile",
+  "start_url": "/",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "/assets/images/site/favicon-app.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}
