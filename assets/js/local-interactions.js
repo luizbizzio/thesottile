@@ -295,7 +295,7 @@
     const control = event.target.closest('a,button,input[type="submit"]');
     if (!control) return;
     const href = control.getAttribute('href') || '';
-    const buying = control.matches('[data-cart-sidebar],[data-btn-addtocart],button[name="add"],.platform-payment-button__button,[data-checkout-button]')
+    const buying = control.matches('[data-sottile-disabled-commerce],[data-cart-sidebar],[data-btn-addtocart],button[name="add"],.platform-payment-button__button,[data-checkout-button]')
       || /(?:^|\/)cart(?:\.html|\b|\/)|checkouts?\b|platform\.com\/.*account|shop\.app\/pay/.test(href);
     if (buying) {
       event.preventDefault(); event.stopImmediatePropagation();
@@ -313,7 +313,7 @@
       event.preventDefault(); event.stopImmediatePropagation();
       const locale = new FormData(form).get('locale_code') || 'pt-BR';
       location.href = localePath(locale);
-    } else if (/\/cart(?:\/add|\/update|\/change)?(?:\?|$)/.test(action)) {
+    } else if (form.hasAttribute('data-sottile-disabled-commerce') || /\/cart(?:\/add|\/update|\/change)?(?:\?|$)/.test(action)) {
       event.preventDefault(); event.stopImmediatePropagation(); notice(copy.buy);
     } else if (form.matches('.newsletter-form,#ContactFooter')) {
       event.preventDefault(); event.stopImmediatePropagation();
