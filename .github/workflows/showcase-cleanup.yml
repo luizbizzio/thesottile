@@ -6,6 +6,7 @@ on:
       - codex/showcase-cleanup
     paths:
       - '.github/workflows/showcase-cleanup.yml'
+      - 'tools/cleanup-showcase.py'
 
 permissions:
   contents: write
