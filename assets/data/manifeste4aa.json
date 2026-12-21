@@ -1,0 +1,40 @@
+{
+  "name": "The Sottile",
+  "short_name": "The Sottile",
+  "description": "The Sottile",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#232323",
+  "background_color": "#232323",
+  "icons": [
+    {
+      "src": "/assets/images/site/favicon-app.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/site/favicon-app.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Blue Light",
+      "url": "/collections/blue-light.html"
+    },
+    {
+      "name": "Clip-On",
+      "url": "/collections/clip-on.html"
+    },
+    {
+      "name": "Photochromic",
+      "url": "/collections/photochromic.html"
+    },
+    {
+      "name": "Sunglasses",
+      "url": "/collections/sunglasses.html"
+    }
+  ]
+}
