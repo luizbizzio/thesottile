@@ -17,6 +17,7 @@ REMOVED_IDS = re.compile(r'''\bid=["'](?:platform-features|shop-js-analytics|__s
 REMOVED_META = re.compile(r'''\b(?:id|name)=["'](?:platform-digital-wallet|facebook-domain-verification)["']''', re.I)
 CART_SCRIPT = re.compile(r'/(?:halo-toolcart4910|cart37cd)\.js(?:[?"\']|$)', re.I)
 MARKER = 'data-sottile-disabled-commerce'
+REMOVED = '\x00'
 COUNTS = Counter()
 
 def is_commerce_url(value):
@@ -59,7 +60,7 @@ def clean_html(html):
                 or ('window.Platform.SignInWithShop' in body and 'assetMetrics' in body)
                 or "platform.content_for_header.start" in body):
             COUNTS['removed_scripts'] += 1
-            return ''
+            return REMOVED
         if 'Platform.SignInWithShop' in body:
             body = re.sub(r'^\s*Platform\.SignInWithShop[^;]*;[ \t]*$', '', body, flags=re.M)
         if 'Platform.theme = ' in body:
@@ -71,7 +72,11 @@ def clean_html(html):
         return '<script' + attrs + '>' + body + '</script>' if body != m['body'] else m.group()
 
     html = SCRIPT.sub(script, html)
-    html = META.sub(lambda m: '' if REMOVED_META.search(m.group()) else m.group(), html)
+    html = META.sub(lambda m: REMOVED if REMOVED_META.search(m.group()) else m.group(), html)
+    # Clear indentation on lines made blank by removing an integration tag.
+    html = re.sub(r'(?m)^[ \t]*(?:\x00[ \t]*)+$', '', html)
+    html = re.sub(r'[ \t]*\x00[ \t]*(?=\r?$)', '', html, flags=re.M)
+    html = html.replace(REMOVED, '')
     html = CONTROLS.sub(sanitize_control, html)
     # The existing local interactions loader was previously added at the end of
     # the theme bundle. Load it directly before the deferred theme script so
@@ -87,7 +92,8 @@ def clean_html(html):
 def clean_theme(js):
     js = js.replace('this.initAddToCart(),this.initQuickShop(),this.initQuickCart(),', '')
     loader = ';(function(){var src=document.currentScript&&document.currentScript.src;if(!src)return;var s=document.createElement("script");s.src=new URL("../../../../../assets/js/local-interactions.js",src).href;document.head.appendChild(s)})();'
-    js = js.replace(loader, '')
+    if loader in js:
+        js = js.replace(loader, '').rstrip('\r\n') + '\n'
     return js
 
 def clean_local(js):
